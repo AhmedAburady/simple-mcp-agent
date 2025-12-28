@@ -7,10 +7,18 @@ from dotenv import load_dotenv
 import asyncio
 import os
 
+from openai import api_key
+
 load_dotenv()
 
 
-model = ChatOpenAI(model="gpt-4.1-mini", temperature=0)
+model = ChatOpenAI(
+    model="nvidia/nemotron-3-nano-30b-a3b",
+    temperature=0.0,
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.getenv("NVIDIA_API_KEY")
+)
+
 
 server_params = StdioServerParameters(
     command="npx",
@@ -30,7 +38,7 @@ async def main():
                     "content": "You're a helpful assistant. that can scrape websites, crawl pages, and extract data using Firecrawl tools. Think step by step and use appropriate tools to help the use."
                 }
             ]
-            print("Available tools - ", *[tool.name for tool in tools])
+            print("Available tools: ", *[("\n" + tool.name) for tool in tools])
             print("-" * 60)
 
 
